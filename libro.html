@@ -63,6 +63,16 @@
   .ir input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
   .ir button { flex: 0 0 auto; padding: 0 16px; min-height: 46px; border: 1px solid var(--brand); border-radius: 12px; background: var(--brand); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
   h2.t { font-size: 18px; margin: 4px 0 10px; }
+  .es { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 12px; margin: 10px 0; font-size: 17px; line-height: 1.6; }
+  .es h3 { font-size: 18px; color: var(--brand); margin: 16px 0 4px; }
+  .es p { margin: 8px 0; }
+  .es .foto { font-size: 15px; color: var(--muted); border-left: 3px solid var(--brand-soft); padding-left: 10px; }
+  .es .ojo { background: var(--warn-soft); color: var(--text); border-radius: 8px; padding: 8px 10px; }
+  .es ul { margin: 6px 0; padding-left: 22px; }
+  .sin-es { color: var(--muted); font-size: 14px; }
+  .pestanas { display: flex; gap: 8px; margin-bottom: 10px; }
+  .pestanas button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .pestanas button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--bg); }
   :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 </style>
 </head>
@@ -110,7 +120,7 @@ async function abrirCon(fam) {
   KEY = key; L = JSON.parse(new TextDecoder().decode(datos));
   L.porEtiqueta = Object.fromEntries(L.paginas.map((p, i) => [p.l.toUpperCase(), i]));
   L.cap = Object.fromEntries(L.capitulos.map(c => [c.c, c]));
-  L.paginas.forEach(p => p.tn = norm(p.t));
+  L.paginas.forEach(p => { p.e = p.e || ""; p.en = norm(p.e); p.tn = norm(p.t); });
 }
 
 function pedirClave(msg) {
@@ -150,14 +160,26 @@ async function imagen(i) {
   return prom;
 }
 const capDe = l => L.cap[l.split("-")[0]] || { t: "" };
-let zoom = 1;
+let zoom = 1, vista = "es";
+// Texto traducido: "## Título", "Foto 29.5a: …", "¡Ojo! …" / "Aviso: …", "- lista", párrafos separados por línea en blanco
+function textoEs(t) {
+  return t.split(/\n\s*\n/).map(b => {
+    b = b.trim(); if (!b) return "";
+    if (/^#+\s/.test(b)) { const [h, ...r] = b.split("\n"); return `<h3>${esc(h.replace(/^#+\s*/, ""))}</h3>` + (r.length ? textoEs(r.join("\n")) : ""); }
+    if (/^- /m.test(b) && b.split("\n").every(x => /^- /.test(x))) return "<ul>" + b.split("\n").map(x => `<li>${esc(x.slice(2))}</li>`).join("") + "</ul>";
+    const h = esc(b).replace(/\n/g, "<br>").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    if (/^Foto\s/i.test(b)) return `<p class="foto">📷 ${h}</p>`;
+    if (/^(¡Ojo|Aviso|Atención|Cuidado|Nota)/i.test(b)) return `<p class="ojo">${h}</p>`;
+    return `<p>${h}</p>`;
+  }).join("");
+}
 
 // ---------- Vistas (cada una tiene su dirección: el «atrás» del móvil funciona) ----------
 function pintar() {
   if (!L) return;
   const h = decodeURIComponent(location.hash.slice(1));
   const [k, v] = h.split("=");
-  $("#zoom").hidden = k !== "p";
+  $("#zoom").hidden = !(k === "p" && vista === "foto");
   if (k === "p" && L.porEtiqueta[(v || "").toUpperCase()] != null) return verPagina(L.porEtiqueta[v.toUpperCase()]);
   if (k === "c" && L.cap[v]) return verCapitulo(v);
   if (k === "b") return verBusqueda(v || "");
@@ -170,7 +192,7 @@ function inicio() {
   $("#titulo").textContent = "📕 Libro de taller";
   $("#atras").href = "./"; $("#atras").onclick = null;
   $("#app").innerHTML = `
-    <input type="search" class="busca" id="q" placeholder="🔎 Buscar en el libro (en inglés): brake, fuel filter…" autocomplete="off">
+    <input type="search" class="busca" id="q" placeholder="🔎 Buscar: frenos, filtro de gasolina, correa…" autocomplete="off">
     <div class="ir"><input id="irA" placeholder="Ir a la página: 9-12, 2A-5…" autocapitalize="characters"><button id="irB">Ir</button></div>
     <p class="intro">${esc(L.libro)}. Sirve para tu Explorer de 1996. Los capítulos marcados «no es el tuyo» son de otros motores o cajas.</p>
     <div class="caps">${L.capitulos.map(c => {
@@ -192,25 +214,59 @@ function verCapitulo(c) {
   $("#titulo").textContent = "Capítulo " + c;
   $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
   $("#app").innerHTML = `<h2 class="t">${esc(cap.t)}</h2>
-    <p class="intro">La primera página trae el índice del capítulo. Debajo de cada número, el principio del texto (en inglés).</p>
-    <div class="pags">${ps.map(([p]) => `<button class="pag" data-l="${esc(p.l)}"><b>${esc(p.l)}</b><small>${esc(p.t.slice(0, 120)) || "—"}</small></button>`).join("")}</div>`;
+    <p class="intro">La primera página trae el índice del capítulo. Debajo de cada número, de qué trata.</p>
+    <div class="pags">${ps.map(([p]) => `<button class="pag" data-l="${esc(p.l)}"><b>${esc(p.l)}</b><small>${p.e ? esc(p.e.replace(/^#+\s*/gm, "").replace(/\s+/g, " ").slice(0, 120)) : "<i>sin traducir aún</i>"}</small></button>`).join("")}</div>`;
   $("#app").querySelectorAll("[data-l]").forEach(b => b.onclick = () => ir("p=" + b.dataset.l));
 }
 
+// Palabras en español → cómo salen en el libro en inglés (para las páginas que aún no están traducidas)
+const DIC = {
+  freno: "brake", frenos: "brake", pastilla: "pad", pastillas: "pads", disco: "disc", discos: "disc", tambor: "drum", zapata: "shoe", zapatas: "shoes",
+  pinza: "caliper", liquido: "fluid", purgar: "bleed", purgado: "bleeding", "freno de mano": "parking brake", abs: "abs",
+  aceite: "oil", filtro: "filter", filtros: "filter", gasolina: "fuel", combustible: "fuel", bomba: "pump", inyector: "injector", inyectores: "injector",
+  aire: "air", anticongelante: "coolant", refrigerante: "coolant", radiador: "radiator", termostato: "thermostat", ventilador: "fan", manguera: "hose", mangueras: "hose",
+  correa: "belt", correas: "belt", bujia: "spark plug", bujias: "spark plug", cables: "wires", bobina: "coil", encendido: "ignition", arranque: "starter", motor: "engine",
+  bateria: "battery", alternador: "alternator", fusible: "fuse", fusibles: "fuse", rele: "relay", luz: "light", luces: "light", faro: "headlight", faros: "headlight",
+  bombilla: "bulb", bombillas: "bulb", intermitente: "turn signal", limpiaparabrisas: "wiper", escobilla: "wiper blade", escobillas: "wiper blade", parabrisas: "windshield",
+  caja: "transmission", cambio: "transmission", automatica: "automatic", transfer: "transfer case", embrague: "clutch", diferencial: "differential", eje: "axle", palier: "axle", cardan: "driveshaft",
+  suspension: "suspension", amortiguador: "shock", amortiguadores: "shock", muelle: "spring", muelles: "spring", ballesta: "leaf spring", rotula: "balljoint", rotulas: "balljoint",
+  direccion: "steering", volante: "steering wheel", rueda: "wheel", ruedas: "wheel", neumatico: "tire", neumaticos: "tire", rodamiento: "bearing", rodamientos: "bearing", cubo: "hub",
+  junta: "gasket", juntas: "gasket", reten: "seal", retenes: "seal", tornillo: "bolt", tornillos: "bolt", tuerca: "nut", par: "torque", apriete: "torque",
+  escape: "exhaust", catalizador: "catalytic", sensor: "sensor", sonda: "oxygen sensor", codigo: "code", codigos: "codes", averia: "trouble", averias: "troubleshooting",
+  puerta: "door", ventanilla: "window", cristal: "glass", espejo: "mirror", capo: "hood", maletero: "liftgate", porton: "liftgate", asiento: "seat", salpicadero: "dash",
+  calefaccion: "heater", climatizador: "air conditioning", termometro: "temperature", temperatura: "temperature", presion: "pressure", fuga: "leak", fugas: "leak", ruido: "noise",
+  culata: "cylinder head", piston: "piston", valvula: "valve", valvulas: "valve", arbol: "camshaft", cigueñal: "crankshaft", ciguenal: "crankshaft", distribucion: "timing", carter: "oil pan",
+  mantenimiento: "maintenance", revision: "inspection", cambiar: "replacement", desmontar: "removal", montar: "installation", comprobar: "check", ajuste: "adjustment",
+  agua: "water", "bomba de agua": "water pump", "bomba de gasolina": "fuel pump", "filtro de aire": "air filter", "filtro de aceite": "oil filter",
+  "filtro de gasolina": "fuel filter", "freno de mano": "parking brake", "junta de culata": "head gasket", "pastillas de freno": "brake pads",
+  "liquido de frenos": "brake fluid", "aire acondicionado": "air conditioning", "caja de cambios": "transmission", "motor de arranque": "starter motor",
+  "tapa de balancines": "valve cover", "sensor de oxigeno": "oxygen sensor", "cadena de distribucion": "timing chain", elevalunas: "window regulator",
+  "luz de freno": "brake light", "caja automatica": "automatic transmission", "liquido de la caja": "transmission fluid", "aceite de la caja": "transmission fluid",
+  esquema: "wiring diagram", esquemas: "wiring diagrams", cable: "cable", antena: "antenna", radio: "radio", bocina: "horn", claxon: "horn", llave: "key", cerradura: "lock",
+};
 function verBusqueda(q) {
   $("#titulo").textContent = "Buscar: " + q;
   $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
-  const t = norm(q).split(/\s+/).filter(Boolean);
-  const res = L.paginas.map((p, i) => [p, i, t.reduce((s, w) => s + (p.tn.split(w).length - 1), 0)])
-    .filter(([p]) => t.every(w => p.tn.includes(w))).sort((a, b) => b[2] - a[2]).slice(0, 80);
+  const t = norm(q).split(/\s+/).filter(w => w.length > 1 && !["de", "la", "el", "los", "las", "del", "y", "en", "con", "para", "un", "una"].includes(w));
+  // cada palabra vale si sale en la traducción española, o (en páginas sin traducir) en inglés tal cual o traducida con el diccionario
+  const variantes = w => [w, ...(DIC[w] ? [norm(DIC[w])] : []), ...(w.endsWith("s") && DIC[w.slice(0, -1)] ? [norm(DIC[w.slice(0, -1)])] : [])];
+  const cuenta = (p, w) => { let n = p.en.split(w).length - 1; for (const v of variantes(w)) n += p.tn.split(v).length - 1; return n; };
+  const frase = DIC[norm(q).trim().replace(/\s+/g, " ")] ? norm(DIC[norm(q).trim().replace(/\s+/g, " ")]) : null;   // «bomba de agua» → «water pump»
+  const total = p => t.reduce((s, w) => s + cuenta(p, w), 0) + (frase ? 5 * (p.tn.split(frase).length - 1) : 0);
+  const res = L.paginas.map((p, i) => [p, i, total(p)])
+    .filter(([p]) => t.length && (t.every(w => cuenta(p, w) > 0) || (frase && p.tn.includes(frase)))).sort((a, b) => b[2] - a[2]).slice(0, 80);
+  const marcar = (s, ws) => { ws.forEach(w => { s = s.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); }); return s; };
   const trozo = p => {
-    const i = p.tn.indexOf(t[0]), a = Math.max(0, i - 70);
-    let s = esc(p.t.slice(a, i + 150));
-    t.forEach(w => { s = s.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
-    return (a > 0 ? "…" : "") + s + "…";
+    if (p.e) {   // la página está traducida: el trozo sale en español
+      const plano = p.e.replace(/^#+\s*/gm, "").replace(/\s+/g, " "), pn = norm(plano);
+      const w = t.find(x => pn.includes(x)) || t[0], i = Math.max(0, pn.indexOf(w)), a = Math.max(0, i - 70);
+      return (a > 0 ? "…" : "") + marcar(esc(plano.slice(a, i + 160)), t) + "…";
+    }
+    const vs = [...(frase ? [frase] : []), ...t.flatMap(variantes)], w = vs.find(x => p.tn.includes(x)) || vs[0], i = Math.max(0, p.tn.indexOf(w)), a = Math.max(0, i - 70);
+    return "<i>(en inglés, sin traducir aún)</i> " + (a > 0 ? "…" : "") + marcar(esc(p.t.slice(a, i + 150)), vs) + "…";
   };
   $("#app").innerHTML = `<input type="search" class="busca" id="q" value="${esc(q)}" autocomplete="off">
-    <p class="intro">${res.length ? res.length + (res.length === 80 ? "+" : "") + " páginas. Las primeras son donde más sale." : "No sale en ninguna página. Prueba en inglés (el libro está en inglés): brake, pump, filter…"}</p>
+    <p class="intro">${res.length ? res.length + (res.length === 80 ? "+" : "") + " páginas. Las primeras son donde más sale." : "No sale en ninguna página. Prueba con otra palabra: frenos, filtro, bomba de agua…"}</p>
     ${res.map(([p, , n]) => `<button class="res" data-l="${esc(p.l)}"><b>${esc(p.l)}</b> · ${esc(capDe(p.l).t)} <small>${trozo(p)}</small></button>`).join("")}`;
   $("#app").querySelectorAll("[data-l]").forEach(b => b.onclick = () => ir("p=" + b.dataset.l));
   const qi = $("#q");
@@ -223,19 +279,26 @@ async function verPagina(i) {
   $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
   const ant = L.paginas[i - 1], sig = L.paginas[i + 1];
   $("#app").innerHTML = `
-    <div class="hoja" id="hoja"><div class="cargando">Abriendo la página ${esc(p.l)}…</div></div>
+    <div class="pestanas"><button id="vEs" aria-pressed="${vista === "es"}">🇪🇸 En español</button><button id="vFoto" aria-pressed="${vista === "foto"}">📷 Página del libro</button></div>
+    <div class="es" id="es" ${vista === "es" ? "" : "hidden"}>${p.e ? textoEs(p.e) : `<p class="sin-es">Esta página todavía no está traducida. Mira la foto de la página.</p>`}</div>
+    <div class="hoja" id="hoja" ${vista === "foto" ? "" : "hidden"}><div class="cargando">Abriendo la página ${esc(p.l)}…</div></div>
     <div class="ctrl">
       <button id="ant" ${ant ? "" : "disabled"}>‹ ${ant ? esc(ant.l) : ""}</button>
       <button id="ind">Capítulo</button>
       <button id="sig" ${sig ? "" : "disabled"}>${sig ? esc(sig.l) : ""} ›</button>
     </div>
-    <p class="intro">Pellizca o usa − + arriba para ampliar. Desliza a los lados para pasar de página.</p>`;
+    <p class="intro">En «Página del libro» puedes ampliar con − + arriba. Desliza a los lados para pasar de página.</p>`;
+  const mostrar = v => { vista = v; $("#es").hidden = v !== "es"; $("#hoja").hidden = v !== "foto"; $("#vEs").setAttribute("aria-pressed", v === "es"); $("#vFoto").setAttribute("aria-pressed", v === "foto"); $("#zoom").hidden = v !== "foto"; };
+  $("#vEs").onclick = () => mostrar("es"); $("#vFoto").onclick = () => mostrar("foto");
+  $("#zoom").hidden = vista !== "foto";
   const cambiar = j => { const x = L.paginas[j]; if (x) location.replace("#p=" + x.l); };
   $("#ant").onclick = () => cambiar(i - 1);
   $("#sig").onclick = () => cambiar(i + 1);
   $("#ind").onclick = () => { const c = p.l.split("-")[0]; if (L.cap[c]) location.replace("#c=" + c); else location.replace("#"); };
   const hoja = $("#hoja");
   let x0 = null;
+  $("#es").ontouchstart = e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; };
+  $("#es").ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 90) cambiar(dx < 0 ? i + 1 : i - 1); x0 = null; };
   hoja.ontouchstart = e => { x0 = e.touches.length === 1 && zoom === 1 ? e.touches[0].clientX : null; };
   hoja.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 70) cambiar(dx < 0 ? i + 1 : i - 1); x0 = null; };
   try {
