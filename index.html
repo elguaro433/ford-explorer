@@ -274,13 +274,13 @@
 <div id="hoja" aria-hidden="true"></div>
 
 <!-- Cambiar el número de v= en cada publicación para que el móvil no use la versión guardada -->
-<script src="datos.js?v=78"></script>
-<script src="manual.js?v=78"></script>
-<script src="imagenes.js?v=78"></script>
-<script src="botones.js?v=78"></script>
-<script src="fusibles.js?v=78"></script>
-<script src="repuestos.js?v=78"></script>
-<script src="piezas.js?v=78"></script>
+<script src="datos.js?v=79"></script>
+<script src="manual.js?v=79"></script>
+<script src="imagenes.js?v=79"></script>
+<script src="botones.js?v=79"></script>
+<script src="fusibles.js?v=79"></script>
+<script src="repuestos.js?v=79"></script>
+<script src="piezas.js?v=79"></script>
 <script>
 const D = window.DATOS, R = window.REPUESTOS || { consejos: [], piezas: [] }, PZ = window.PIEZAS || [], M = window.MANUAL || [], IMG = window.IMAGENES || {}, B = window.BOTONES || [];
 const HOY = new Date();
@@ -522,6 +522,7 @@ function pintarInicio() {
       <button class="btn" data-ir="hecho">✅ Mantenimiento realizado</button>
       <button class="btn" data-ir="etiqueta">🏷️ Etiqueta para imprimir</button>
     </div>
+    <a class="btn" href="libro.html" style="margin:8px 0 0">📕 Libro de taller Haynes (con clave)</a>
     ${(() => { const av = avisos().filter(a => a[0] !== "ok"); return av.length ? `<h2>Avisos</h2>${av.map(([c, t, d]) => `<div class="alert ${c}"><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join("")}` : ""; })()}
     <h2>Pendiente (${pend})</h2>
     <p class="intro">Márcalo cuando lo hagas.</p>
@@ -559,7 +560,7 @@ function pintarPiezas() {
   $("#piezas").innerHTML = `
     <button class="btn prim" id="irCompra">🛒 Comprar repuestos</button>
     <a class="btn" href="https://www.fordpartsgiant.com/1996-ford-explorer--6_cyl_4_0l-4at_4r55e-parts.html" target="_blank" rel="noopener">📘 Catálogo de piezas Ford con dibujos</a>
-    <a class="btn" href="https://archive.org/details/fordexplorermazd0000stor" target="_blank" rel="noopener">📗 Manual de taller Haynes (préstamo gratis)</a>
+    <a class="btn" href="libro.html">📕 Libro de taller Haynes (con clave)</a>
     <p class="intro">Lo que lleva tu coche, con foto y referencia. Toca la foto para verla grande.</p>
     <div class="chips">${zonas.map(z => `<button class="chip ${z === pzZona ? "on" : ""}" data-z="${esc(z)}">${esc(z)}</button>`).join("")}</div>
     <div class="pzs">${lista.map(p => `<div class="pz">

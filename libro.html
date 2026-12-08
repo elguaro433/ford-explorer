@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libro de taller · Ford Explorer</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f5f4a">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* Libro de taller Haynes. Las páginas están cifradas con la clave familiar: sin ella no se ve nada. */
+  :root {
+    --bg: #f5f4ef; --card: #ffffff; --text: #1d2321; --muted: #5f6a65; --line: #e2e0d8;
+    --brand: #1f5f4a; --brand-soft: #e3efe9; --warn: #8f5100; --warn-soft: #fff1dc; --bad: #b3261e;
+    --head: #1f5f4a; --on-head: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121614; --card: #1b201e; --text: #e8ece9; --muted: #a3aea8; --line: #2c3430;
+      --brand: #7fc8a9; --brand-soft: #20332b; --warn: #f0b25a; --warn-soft: #33281a; --bad: #ff8a80; --head: #183a2f; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--head); color: var(--on-head); position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); }
+  .bar { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+  .bar h1 { font-size: 17px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb { background: rgba(255,255,255,.14); color: var(--on-head); border: 0; border-radius: 10px; min-width: 44px; min-height: 40px; padding: 6px 10px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .hb:disabled { opacity: .35; }
+  main { max-width: 900px; margin: 0 auto; padding: 12px 12px calc(24px + env(safe-area-inset-bottom)); }
+  .busca { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); margin-bottom: 12px; }
+  .intro { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .caps { display: grid; gap: 8px; }
+  .cap { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; cursor: pointer; }
+  .cap b { flex: 0 0 46px; font-size: 18px; color: var(--brand); }
+  .cap span { flex: 1; min-width: 0; }
+  .cap span.tag { flex: 0 0 auto; }
+  .cap small { display: block; color: var(--muted); font-size: 13px; }
+  .tag { font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 9px; background: var(--brand-soft); color: var(--brand); white-space: nowrap; }
+  .tag.no { background: var(--line); color: var(--muted); }
+  .cap.no { opacity: .65; }
+  .pags { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .pag { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; text-align: left; font: inherit; color: var(--text); cursor: pointer; min-height: 72px; }
+  .pag b { display: block; color: var(--brand); }
+  .pag small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; max-height: 4.1em; overflow: hidden; }
+  .res { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font: inherit; color: var(--text); cursor: pointer; }
+  .res b { color: var(--brand); }
+  .res small { display: block; color: var(--muted); font-size: 13px; }
+  mark { background: var(--warn-soft); color: var(--warn); border-radius: 3px; padding: 0 2px; }
+  .hoja { overflow: auto; background: #fff; border-radius: 6px; border: 1px solid var(--line); touch-action: pan-x pan-y pinch-zoom; }
+  .hoja img { display: block; width: 100%; height: auto; }
+  .ctrl { display: flex; gap: 8px; margin: 10px 0; }
+  .ctrl button, .btn { flex: 1; min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .ctrl button:disabled { opacity: .4; }
+  .btn.prim { background: var(--brand); border-color: var(--brand); color: var(--bg); width: 100%; }
+  .cargando { padding: 40px 0; text-align: center; color: var(--muted); }
+  .llave { max-width: 380px; margin: 40px auto; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .llave h2 { margin: 0 0 6px; font-size: 20px; }
+  .llave input { width: 100%; font: inherit; font-size: 17px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); margin: 10px 0 6px; }
+  .err { color: var(--bad); font-size: 14px; min-height: 20px; margin-bottom: 8px; }
+  .ir { display: flex; gap: 8px; margin-bottom: 12px; }
+  .ir input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); }
+  .ir button { flex: 0 0 auto; padding: 0 16px; min-height: 46px; border: 1px solid var(--brand); border-radius: 12px; background: var(--brand); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+  h2.t { font-size: 18px; margin: 4px 0 10px; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="hb" id="atras" href="./" aria-label="Volver">‹</a>
+  <h1 id="titulo">📕 Libro de taller</h1>
+  <span id="zoom" hidden>
+    <button class="hb" data-z="-1" aria-label="Alejar">−</button>
+    <button class="hb" data-z="1" aria-label="Acercar">+</button>
+  </span>
+</div></header>
+<main id="app"><div class="cargando">Abriendo el libro…</div></main>
+
+<script>
+// ---------- Clave: la misma clave familiar de las otras apps (se guarda en el móvil) ----------
+const LS = "familiadiaz_fam";
+const en = new TextEncoder();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+let KEY = null, L = null;
+
+async function derivar(c) {
+  const x = c.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
+  const k = await crypto.subtle.importKey("raw", en.encode(x), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: en.encode("familia-diaz-gonzalez"), iterations: 210000 }, k, 256);
+  return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, "0")).join("");
+}
+async function claveLibro(fam) {
+  const k = await crypto.subtle.importKey("raw", en.encode(fam), "HKDF", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: en.encode("ford-explorer-libro"), info: en.encode("haynes-36024") },
+    k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function bajar(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("red");
+  return new Uint8Array(await r.arrayBuffer());
+}
+const descifrar = (key, b) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, key, b.slice(12));
+
+async function abrirCon(fam) {
+  const key = await claveLibro(fam);
+  const datos = await descifrar(key, await bajar("libro/indice.bin"));   // si la clave no vale, aquí falla
+  KEY = key; L = JSON.parse(new TextDecoder().decode(datos));
+  L.porEtiqueta = Object.fromEntries(L.paginas.map((p, i) => [p.l.toUpperCase(), i]));
+  L.cap = Object.fromEntries(L.capitulos.map(c => [c.c, c]));
+  L.paginas.forEach(p => p.tn = norm(p.t));
+}
+
+function pedirClave(msg) {
+  $("#titulo").textContent = "📕 Libro de taller";
+  $("#app").innerHTML = `<form class="llave">
+    <h2>🔒 Libro de taller</h2>
+    <p class="intro" style="margin:0">Escribe la clave familiar (la misma del calendario). Solo la primera vez: luego se abre solo.</p>
+    <input type="password" id="clave" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Clave familiar o código" autocomplete="current-password">
+    <div class="err" id="err">${esc(msg || "")}</div>
+    <button class="btn prim" id="ok">Abrir el libro</button></form>`;
+  const f = $(".llave"), inp = $("#clave"), er = $("#err"), bt = $("#ok");
+  f.onsubmit = async e => {
+    e.preventDefault(); if (!inp.value.trim()) return;
+    bt.disabled = true; er.style.color = "var(--muted)"; er.textContent = "Comprobando…";
+    try {
+      const v = inp.value.trim().toLowerCase(), fam = /^[0-9a-f]{64}$/.test(v) ? v : await derivar(inp.value);
+      await abrirCon(fam);
+      try { localStorage.setItem(LS, fam); } catch {}
+      pintar();
+    } catch (x) {
+      er.style.color = ""; er.textContent = x.message === "red" ? "Sin conexión. Prueba otra vez." : "Clave incorrecta.";
+      bt.disabled = false;
+    }
+  };
+  setTimeout(() => inp.focus(), 50);
+}
+
+// ---------- Páginas (se descifran al verlas; se guardan las últimas en memoria) ----------
+const urls = new Map();
+async function imagen(i) {
+  const p = L.paginas[i];
+  if (urls.has(p.f)) return urls.get(p.f);
+  const prom = bajar("libro/p/" + p.f).then(b => descifrar(KEY, b)).then(d => URL.createObjectURL(new Blob([d], { type: "image/jpeg" })));
+  urls.set(p.f, prom);
+  prom.catch(() => urls.delete(p.f));
+  if (urls.size > 12) { const [k, v] = urls.entries().next().value; urls.delete(k); v.then(u => URL.revokeObjectURL(u)).catch(() => {}); }
+  return prom;
+}
+const capDe = l => L.cap[l.split("-")[0]] || { t: "" };
+let zoom = 1;
+
+// ---------- Vistas (cada una tiene su dirección: el «atrás» del móvil funciona) ----------
+function pintar() {
+  if (!L) return;
+  const h = decodeURIComponent(location.hash.slice(1));
+  const [k, v] = h.split("=");
+  $("#zoom").hidden = k !== "p";
+  if (k === "p" && L.porEtiqueta[(v || "").toUpperCase()] != null) return verPagina(L.porEtiqueta[v.toUpperCase()]);
+  if (k === "c" && L.cap[v]) return verCapitulo(v);
+  if (k === "b") return verBusqueda(v || "");
+  inicio();
+}
+addEventListener("hashchange", pintar);
+const ir = h => { location.hash = h; };
+
+function inicio() {
+  $("#titulo").textContent = "📕 Libro de taller";
+  $("#atras").href = "./"; $("#atras").onclick = null;
+  $("#app").innerHTML = `
+    <input type="search" class="busca" id="q" placeholder="🔎 Buscar en el libro (en inglés): brake, fuel filter…" autocomplete="off">
+    <div class="ir"><input id="irA" placeholder="Ir a la página: 9-12, 2A-5…" autocapitalize="characters"><button id="irB">Ir</button></div>
+    <p class="intro">${esc(L.libro)}. Sirve para tu Explorer de 1996. Los capítulos marcados «no es el tuyo» son de otros motores o cajas.</p>
+    <div class="caps">${L.capitulos.map(c => {
+      const n = L.paginas.filter(p => p.l.split("-")[0] === c.c).length;
+      return `<button class="cap ${c.m === "no" ? "no" : ""}" data-c="${esc(c.c)}"><b>${esc(c.c)}</b><span>${esc(c.t)}<small>${n} páginas</small></span>${c.m === "tuyo" ? `<span class="tag">tu coche</span>` : c.m === "no" ? `<span class="tag no">no es el tuyo</span>` : ""}</button>`;
+    }).join("")}
+    <button class="cap" data-p="Portada"><b>📘</b><span>Portada y contraportada</span></button></div>`;
+  $("#app").querySelectorAll("[data-c]").forEach(b => b.onclick = () => ir("c=" + b.dataset.c));
+  $("#app").querySelector("[data-p]").onclick = () => ir("p=Portada");
+  const q = $("#q");
+  q.onkeydown = e => { if (e.key === "Enter" && q.value.trim()) ir("b=" + q.value.trim()); };
+  q.onsearch = () => { if (q.value.trim()) ir("b=" + q.value.trim()); };
+  const irPag = () => { const v = $("#irA").value.trim().toUpperCase().replace(/\s+/g, ""); if (L.porEtiqueta[v] != null) ir("p=" + L.paginas[L.porEtiqueta[v]].l); else $("#irA").value = "No existe: " + v; };
+  $("#irB").onclick = irPag; $("#irA").onkeydown = e => { if (e.key === "Enter") irPag(); };
+}
+
+function verCapitulo(c) {
+  const cap = L.cap[c], ps = L.paginas.map((p, i) => [p, i]).filter(([p]) => p.l.split("-")[0] === c);
+  $("#titulo").textContent = "Capítulo " + c;
+  $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
+  $("#app").innerHTML = `<h2 class="t">${esc(cap.t)}</h2>
+    <p class="intro">La primera página trae el índice del capítulo. Debajo de cada número, el principio del texto (en inglés).</p>
+    <div class="pags">${ps.map(([p]) => `<button class="pag" data-l="${esc(p.l)}"><b>${esc(p.l)}</b><small>${esc(p.t.slice(0, 120)) || "—"}</small></button>`).join("")}</div>`;
+  $("#app").querySelectorAll("[data-l]").forEach(b => b.onclick = () => ir("p=" + b.dataset.l));
+}
+
+function verBusqueda(q) {
+  $("#titulo").textContent = "Buscar: " + q;
+  $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
+  const t = norm(q).split(/\s+/).filter(Boolean);
+  const res = L.paginas.map((p, i) => [p, i, t.reduce((s, w) => s + (p.tn.split(w).length - 1), 0)])
+    .filter(([p]) => t.every(w => p.tn.includes(w))).sort((a, b) => b[2] - a[2]).slice(0, 80);
+  const trozo = p => {
+    const i = p.tn.indexOf(t[0]), a = Math.max(0, i - 70);
+    let s = esc(p.t.slice(a, i + 150));
+    t.forEach(w => { s = s.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
+    return (a > 0 ? "…" : "") + s + "…";
+  };
+  $("#app").innerHTML = `<input type="search" class="busca" id="q" value="${esc(q)}" autocomplete="off">
+    <p class="intro">${res.length ? res.length + (res.length === 80 ? "+" : "") + " páginas. Las primeras son donde más sale." : "No sale en ninguna página. Prueba en inglés (el libro está en inglés): brake, pump, filter…"}</p>
+    ${res.map(([p, , n]) => `<button class="res" data-l="${esc(p.l)}"><b>${esc(p.l)}</b> · ${esc(capDe(p.l).t)} <small>${trozo(p)}</small></button>`).join("")}`;
+  $("#app").querySelectorAll("[data-l]").forEach(b => b.onclick = () => ir("p=" + b.dataset.l));
+  const qi = $("#q");
+  qi.onkeydown = e => { if (e.key === "Enter" && qi.value.trim()) location.replace("#b=" + encodeURIComponent(qi.value.trim())); };
+}
+
+async function verPagina(i) {
+  const p = L.paginas[i], cap = capDe(p.l);
+  $("#titulo").textContent = p.l + (cap.t ? " · " + cap.t : "");
+  $("#atras").removeAttribute("href"); $("#atras").onclick = () => history.back();
+  const ant = L.paginas[i - 1], sig = L.paginas[i + 1];
+  $("#app").innerHTML = `
+    <div class="hoja" id="hoja"><div class="cargando">Abriendo la página ${esc(p.l)}…</div></div>
+    <div class="ctrl">
+      <button id="ant" ${ant ? "" : "disabled"}>‹ ${ant ? esc(ant.l) : ""}</button>
+      <button id="ind">Capítulo</button>
+      <button id="sig" ${sig ? "" : "disabled"}>${sig ? esc(sig.l) : ""} ›</button>
+    </div>
+    <p class="intro">Pellizca o usa − + arriba para ampliar. Desliza a los lados para pasar de página.</p>`;
+  const cambiar = j => { const x = L.paginas[j]; if (x) location.replace("#p=" + x.l); };
+  $("#ant").onclick = () => cambiar(i - 1);
+  $("#sig").onclick = () => cambiar(i + 1);
+  $("#ind").onclick = () => { const c = p.l.split("-")[0]; if (L.cap[c]) location.replace("#c=" + c); else location.replace("#"); };
+  const hoja = $("#hoja");
+  let x0 = null;
+  hoja.ontouchstart = e => { x0 = e.touches.length === 1 && zoom === 1 ? e.touches[0].clientX : null; };
+  hoja.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 70) cambiar(dx < 0 ? i + 1 : i - 1); x0 = null; };
+  try {
+    const u = await imagen(i);
+    if (L.paginas[L.porEtiqueta[decodeURIComponent(location.hash.split("=")[1] || "").toUpperCase()]] !== p) return;
+    hoja.innerHTML = `<img src="${u}" alt="Página ${esc(p.l)} del libro" style="width:${zoom * 100}%">`;
+    if (sig) imagen(i + 1).catch(() => {});
+    if (ant) imagen(i - 1).catch(() => {});
+  } catch {
+    hoja.innerHTML = `<div class="cargando">No se pudo abrir la página. ¿Hay internet?</div>`;
+  }
+}
+$("#zoom").onclick = e => {
+  const b = e.target.closest("[data-z]"); if (!b) return;
+  zoom = Math.min(3, Math.max(1, zoom + (+b.dataset.z) * 0.5));
+  const im = $("#hoja img"); if (im) im.style.width = zoom * 100 + "%";
+};
+
+// ---------- Arranque ----------
+(async () => {
+  if (!crypto.subtle) return pedirClave("Este navegador no puede abrir el libro. Ábrelo desde la app (internet).");
+  let fam = null; try { fam = localStorage.getItem(LS); } catch {}
+  if (fam) {
+    try { await abrirCon(fam); return pintar(); }
+    catch (x) { if (x.message === "red") return pedirClave("Sin conexión. Prueba otra vez."); }
+  }
+  pedirClave();
+})();
+</script>
+</body>
+</html>
