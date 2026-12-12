@@ -35,7 +35,7 @@ window.REPUESTOS = {
 
     // ---- Motor ----
     { g: "Motor", n: "Bujías", cu: "6", ok: true, dif: "Media",
-      ref: [["Original de fábrica", "Motorcraft SP-486 / SP-486X (AGSF-42FM), de platino"], ["La que lleva ahora", "NGK Iridium IX TR55IX (foto 07/11/2026): están feas, toca cambiarlas"], ["Medidas", "Rosca M14 × 1,25 · llave de 16 mm · asiento cónico, SIN arandela · separación 1,4 mm (0,054\")"], ["Equivalentes que valen", "NGK TR55 (3951) · NGK TR55IX (7164, iridio, dura más) · Bosch 0 242 229 737 · Bosch 0 242 230 561 · NGK 2238"], ["No valen", "AGSF-22PP (es del motor SOHC) · cualquiera que lleve arandela"]],
+      ref: [["Original de fábrica", "Motorcraft SP-486 / SP-486X (AGSF-42FM), de platino"], ["La que lleva ahora", "Motorcraft SP-486 originales, puestas el 12/12/2026 a 1,4 mm (2 de repuesto en casa). Antes llevaba NGK Iridium TR55IX"], ["Medidas", "Rosca M14 × 1,25 · llave de 16 mm · asiento cónico, SIN arandela · separación 1,4 mm (0,054\")"], ["Equivalentes que valen", "NGK TR55 (3951) · NGK TR55IX (7164, iridio, dura más) · Bosch 0 242 229 737 · Bosch 0 242 230 561 · NGK 2238"], ["No valen", "AGSF-22PP (es del motor SOHC) · cualquiera que lleve arandela"]],
       c: "Con el motor frío y una a una, para no mezclar los cables. Antes de montarlas, deja la separación en 1,4 mm. Dónde comprarlas: Mi coche › Mantenimiento › Lista de compra.", q: "NGK TR55 3951 bujia" },
     { g: "Motor", n: "Cables de bujías", cu: "1 juego", ok: false, dif: "Fácil",
       ref: [["Probable", "Motorcraft WR-4062 (Explorer 1991-1996)"]],
@@ -122,11 +122,13 @@ window.REPUESTOS = {
 
     // ---- Limpiaparabrisas ----
     { g: "Limpiaparabrisas", n: "Escobillas delanteras", cu: "2", ok: true, dif: "Fácil",
-      ref: [["Medida", "45 cm (18\") las dos"], ["Enganche", "Gancho (9×3)"]],
-      c: "", q: "escobilla limpiaparabrisas 45 cm gancho" },
-    { g: "Limpiaparabrisas", n: "Escobilla trasera", cu: "1", ok: false, dif: "Fácil",
-      ref: [["Medida", "35 cm (14\") o 33 cm (13\"): mide la tuya"]],
-      c: "", q: "escobilla trasera Ford Explorer 1995-2001" },
+      ref: [["Medida original", "45 cm (18\") las dos"], ["Medido en el coche (08/12/2026)", "Conductor 47 cm, acompañante 44 cm: son de 18\" (la app de medir del móvil falla 1-2 cm)"], ["Enganche", "Gancho en J (9×3)"],
+            ["Original", "Motorcraft de 18\". Pídela con el bastidor en un concesionario Ford o en ford.com"], ["Genérica", "Cualquier marca buena (Bosch, Valeo, Rain-X, Trico) de 45 cm / 18\" con adaptador de gancho. Las «planas» (sin armazón) limpian mejor"]],
+      c: "Las dos delanteras son iguales: compra 2 de 18\". Para un coche de esta edad, una genérica buena rinde igual que la original y cuesta menos.", q: "escobilla limpiaparabrisas 45 cm gancho" },
+    { g: "Limpiaparabrisas", n: "Escobilla trasera", cu: "1", ok: true, dif: "Fácil",
+      ref: [["Medida original", "35 cm (14\")"], ["Medido en el coche (08/12/2026)", "36 cm: coincide con 14\""], ["Enganche", "Gancho, con la tapa de plástico del brazo"],
+            ["Original", "Motorcraft de 14\" trasera"], ["Genérica", "Escobilla trasera de 35 cm / 14\" con enganche de gancho"]],
+      c: "Algunas tiendas europeas ponen 15\" o 18\" para el trasero: no hagas caso, la tuya mide 14\". En la caja tiene que decir «trasera» (rear).", q: "escobilla trasera 35 cm 14 pulgadas gancho" },
 
     // ---- Bombillas (del manual del coche, pág. de bombillas) ----
     { g: "Bombillas", n: "Faros (cruce y largas)", cu: "2", ok: true, dif: "Fácil",

@@ -217,7 +217,7 @@ window.DATOS = {
       ["Hecha por", "Hotman Mts, mi mecánico (Teléfonos › Mi mecánico)"]
     ],
     proximo: "127.661 km o noviembre de 2027",
-    falta: "Filtro de aire puesto el 26/11/2026. Falta montar: las 6 bujías (ya en casa), el filtro de gasolina y el tapón del cárter.",
+    falta: "Filtro de aire puesto el 26/11/2026. Bujías nuevas puestas el 12/12/2026. Falta montar: el filtro de gasolina y el tapón del cárter.",
     calcomania: "04 Mantenimiento/2026-11-07 Calcomania revision.png",
     calcomaniaA4: "04 Mantenimiento/2026-11-07 Calcomania revision - hoja A4 x12.pdf"
   },
@@ -230,7 +230,7 @@ window.DATOS = {
     ],
     opciones: [],
     ojo: [
-      "Bujías: sobran 2 (guárdalas de repuesto). Cambia las 6 a la vez y déjalas a 1,4 mm antes de montarlas.",
+      "Bujías: ya puestas las 6 (12/12/2026). Sobran 2: guárdalas de repuesto.",
       "Filtro de gasolina: mira la flecha del sentido de la gasolina y compara las tomas con el FG-872 viejo antes de montarlo."
     ]
   },
@@ -306,6 +306,7 @@ window.DATOS = {
     { f: "2026-11-08", km: null, tipo: "doc", t: "Fotos de las piezas del motor con sus referencias", d: "Válvula EGR F37E-9D475-C2A, sensor EGR F48E-9J460-BB, correa Continental 6PK2215, ABS ATE 25.0202-0020.4, servofreno Bendix F57A-2B559-GC, tapón del radiador Motorcraft RS-76, relés y fusibles. Todo en Mi coche › El motor y sus piezas y en Repuestos." },
     { f: "2026-11-11", km: null, tipo: "mant", t: "Aire acondicionado revisado y cargado de gas", d: "Se revisó el aire acondicionado y se le cargó el gas. Funciona bien." },
     { f: "2026-11-25", km: null, tipo: "seguro", t: "Seguro: 2.ª cuota cobrada (113,42 €)", d: "Multisegur, póliza 10043515, cargo por el banco del periodo 23/11 al 23/12/2026. Queda la 3.ª cuota (113,42 €) a finales de diciembre." },
+    { f: "2026-12-12", km: null, tipo: "mant", t: "Bujías nuevas puestas: las 6 Motorcraft SP-486 (originales)", d: "Cambiadas las 6 bujías por las originales Motorcraft SP-486 / AGSF42FM, de platino, a 1,4 mm. Quitadas las NGK Iridium TR55IX viejas. Sobran 2 nuevas de repuesto. Lo demás sigue pendiente: filtro de gasolina, brazos superiores (y alinear), tapón del cárter y válvula PCV." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Fuga de la transmisión: apretada y limpiada", d: "El mecánico (Hotman Mts) apretó la transmisión y la limpió. Vigilar que no vuelva a gotear antes de la ITV (enero de 2027)." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Revisado por el mecánico (Hotman Mts): todo bien", d: "Líquido de frenos en buen estado (no hace falta cambiarlo). Tapón del radiador bueno. Aceite del cambio automático revisado: bien. Líquido de la dirección hidráulica cambiado (viejo fuera, nuevo dentro). Batería nueva. Ya tengo la pila de repuesto del mando. Neumáticos: tienen 6 años." },
     { f: "2026-11-26", km: null, tipo: "doc", t: "Libro Haynes 36024 recogido", d: "Ya está en casa el manual de taller (Ford Explorer 1991-2001)." },
@@ -364,9 +365,8 @@ window.DATOS = {
 
   pendientes: [
     { id: "segundaLlave", t: "2.º mando: buscar un Bosch RK112 de Ford de segunda mano y programarlo (Manual › Llave, mando y alarma). Si no, interruptor oculto. La 2.ª llave ya está hecha (08/11/2026)" },
-    { id: "filtroGasolina", t: "Sábado 5/12: poner el filtro de gasolina Mecafilter ELE6014, respetando la flecha" },
-    { id: "bujias6", t: "Sábado 5/12: poner las 6 bujías Motorcraft SP-486 a 1,4 mm (ya en casa)" },
-    { id: "brazosSup", t: "Sábado 5/12: montar los brazos superiores delanteros nuevos (el cloc-cloc) y después alinear la dirección" },
+    { id: "filtroGasolina", t: "Poner el filtro de gasolina Mecafilter ELE6014, respetando la flecha" },
+    { id: "brazosSup", t: "Montar los brazos superiores delanteros nuevos (el cloc-cloc) y después alinear la dirección" },
     { id: "taponCarter", t: "Poner el tapón del cárter nuevo F6TZ-6730-BA (comprado, aún no ha llegado: debía llegar del 23 nov al 7 dic)" },
     { id: "pcv", t: "Comprar y cambiar la válvula PCV (aún no la tengo; sin registro desde 1995)" },
     { id: "fuga", t: "Vigilar que la transmisión no vuelva a gotear (el mecánico la apretó y limpió): que esté seca para la ITV" },
@@ -468,6 +468,6 @@ window.DATOS = {
       ["Cada 12 meses", "Examinar los bajos y los paneles inferiores con PVC (protección anticorrosión)"]
     ],
     // Lo que te tocaría a ti ahora
-    tuEstado: "Revisión hecha el 07/11/2026 a 117.661 km: aceite, filtro de aceite, refrigerante y líquido de dirección. Filtro de aire puesto el 26/11/2026. Sábado 5/12/2026: bujías, filtro de gasolina y brazos superiores (luego alinear). Faltan además el tapón del cárter (no ha llegado) y la válvula PCV (sin comprar). Líquido de frenos, tapón del radiador, aceite del cambio y batería: bien según el mecánico. Sin revisar: transfer y diferenciales."
+    tuEstado: "Revisión hecha el 07/11/2026 a 117.661 km: aceite, filtro de aceite, refrigerante y líquido de dirección. Filtro de aire puesto el 26/11/2026. Bujías nuevas puestas el 12/12/2026. Pendientes: filtro de gasolina y brazos superiores (luego alinear). Faltan además el tapón del cárter (no ha llegado) y la válvula PCV (sin comprar). Líquido de frenos, tapón del radiador, aceite del cambio y batería: bien según el mecánico. Sin revisar: transfer y diferenciales."
   }
 };
