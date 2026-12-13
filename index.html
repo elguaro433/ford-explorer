@@ -237,12 +237,32 @@
   .anadir input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); }
   .anadir .btn { width: auto; margin: 0; }
   #hoja { display: none; }
+  .ficha-hoja { background: #fff; color: #1d2321; border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14px; line-height: 1.4; }
+  .ficha-hoja h1 { font-size: 22px; margin: 0; color: #1d2321; }
+  .ficha-hoja .fsub { color: #5f6a65; margin: 2px 0 10px; }
+  .ficha-hoja h3 { font-size: 15px; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2f6b4f; color: #2f6b4f; }
+  .ficha-hoja .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+  .ficha-hoja .fd { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid #eee; padding: 3px 0; }
+  .ficha-hoja .fd span { color: #5f6a65; } .ficha-hoja .fd b { text-align: right; }
+  .ficha-hoja .fkpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+  .ficha-hoja .fkpi div { background: #eef5f0; border-radius: 8px; padding: 6px 8px; } .ficha-hoja .fkpi span { display: block; font-size: 11px; color: #5f6a65; } .ficha-hoja .fkpi b { font-size: 16px; }
+  .ficha-hoja ul { margin: 4px 0; padding-left: 18px; } .ficha-hoja li { margin: 2px 0; }
+  .ficha-hoja .fev { display: grid; grid-template-columns: 92px 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+  .ficha-hoja .fev .ff { color: #5f6a65; font-variant-numeric: tabular-nums; }
+  .ficha-hoja .fpie { margin-top: 12px; font-size: 11px; color: #5f6a65; }
+  @media (max-width: 480px) { .ficha-hoja .fgrid { grid-template-columns: 1fr; } }
+  @media print { .ficha-hoja { border: 0; padding: 0; font-size: 10.5pt; } .ficha-hoja h3, .ficha-hoja .fev { break-inside: avoid; } }
+  .hrr { padding: 8px 0; border-bottom: 1px solid var(--line); } .hrr b { display: block; } .hrr small { color: var(--muted); display: block; }
+  .hrr .pr { float: right; font-weight: 700; margin-left: 8px; }
+  .nv { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 9px; margin-top: 3px; }
+  .nv1 { background: #d8f0e1; color: #1f6b3f; } .nv2 { background: #fdf0c8; color: #7a5a00; } .nv3 { background: #e7e7ea; color: #4a4a55; }
   @media print {
     @page { size: A4; margin: 10mm; }
     body { background: #fff; }
     body > *:not(#hoja) { display: none !important; }
     #hoja { display: grid !important; grid-template-columns: repeat(3, 50mm); gap: 4mm; justify-content: center; }
     #hoja.una { grid-template-columns: 50mm; justify-content: start; }
+    #hoja.ficha { display: block !important; }
   }
 </style>
 </head>
@@ -268,19 +288,22 @@
   <section id="hecho"></section>
   <section id="etiqueta"></section>
   <section id="coche"></section>
+  <section id="vender"></section>
+  <section id="herramientas"></section>
 </main>
 <div id="detalleBoton"></div>
 <div id="visor"></div>
 <div id="hoja" aria-hidden="true"></div>
 
 <!-- Cambiar el número de v= en cada publicación para que el móvil no use la versión guardada -->
-<script src="datos.js?v=79"></script>
-<script src="manual.js?v=79"></script>
-<script src="imagenes.js?v=79"></script>
-<script src="botones.js?v=79"></script>
-<script src="fusibles.js?v=79"></script>
-<script src="repuestos.js?v=79"></script>
-<script src="piezas.js?v=79"></script>
+<script src="datos.js?v=80"></script>
+<script src="manual.js?v=80"></script>
+<script src="imagenes.js?v=80"></script>
+<script src="botones.js?v=80"></script>
+<script src="fusibles.js?v=80"></script>
+<script src="repuestos.js?v=80"></script>
+<script src="piezas.js?v=80"></script>
+<script src="herramientas.js?v=80"></script>
 <script>
 const D = window.DATOS, R = window.REPUESTOS || { consejos: [], piezas: [] }, PZ = window.PIEZAS || [], M = window.MANUAL || [], IMG = window.IMAGENES || {}, B = window.BOTONES || [];
 const HOY = new Date();
@@ -305,7 +328,7 @@ const dibujos = titulo => (IMG[titulo] || []).length
 // ---------- Pestañas ----------
 const TABS = [["inicio", "Inicio"], ["fallos", "Problemas"], ["piezas", "Piezas"], ["telefonos", "Teléfonos"], ["coche", "Mi coche"]];
 // Páginas sin pestaña: se abren con un botón y se cierran con «‹ Volver» (o el atrás del móvil).
-const SUB = { gasolina: "Gasolina", repuestos: "Comprar repuestos", sirve: "Luces y botones", manual: "Manual", hecho: "Mantenimiento realizado", etiqueta: "Etiqueta para imprimir" };
+const SUB = { gasolina: "Gasolina", repuestos: "Comprar repuestos", sirve: "Luces y botones", manual: "Manual", hecho: "Mantenimiento realizado", etiqueta: "Etiqueta para imprimir", vender: "Ficha del coche para compartir", herramientas: "Herramientas para hacerlo tú" };
 const volver = id => `<button class="btn volverSec" onclick="history.back()">‹ Volver</button><h2 style="margin-top:4px">${SUB[id]}</h2>`;
 $("#tabs").innerHTML = TABS.map(([id, t]) => `<button data-t="${id}">${t}</button>`).join("");
 function abrir(id, sinHistorial) {
@@ -521,6 +544,10 @@ function pintarInicio() {
     <div class="fila2" style="margin:8px 0 0">
       <button class="btn" data-ir="hecho">✅ Mantenimiento realizado</button>
       <button class="btn" data-ir="etiqueta">🏷️ Etiqueta para imprimir</button>
+    </div>
+    <div class="fila2" style="margin:8px 0 0">
+      <button class="btn" data-ir="vender">📤 Compartir el coche</button>
+      <button class="btn" data-ir="herramientas">🧰 Herramientas</button>
     </div>
     <a class="btn" href="libro.html" style="margin:8px 0 0">📕 Libro de taller Haynes (con clave)</a>
     ${(() => { const av = avisos().filter(a => a[0] !== "ok"); return av.length ? `<h2>Avisos</h2>${av.map(([c, t, d]) => `<div class="alert ${c}"><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join("")}` : ""; })()}
@@ -759,6 +786,7 @@ function pintarCoche() {
   const docs = D.documentos.filter(([, p]) => !PZ.some(z => z.f === p)).map(([t, p]) => `<a class="doc" href="${DOCS}${encodeURI(p)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
   $("#coche").innerHTML = `
     <button class="btn" id="irGasolina">⛽ Gasolina y consumo</button>
+    <div class="fila2"><button class="btn" data-ir="vender">📤 Compartir el coche</button><button class="btn" data-ir="herramientas">🧰 Herramientas</button></div>
     <p class="intro">Toca un apartado para abrirlo.</p>
     <details class="grupo"><summary>Ficha del coche</summary><div>
       ${[...new Set(D.ficha.map(f => f[2]))].map(g => `<h3 class="sub-h">${esc(g)}</h3>
@@ -947,7 +975,115 @@ function pintarEtiqueta() {
   };
 }
 
-function pintarTodo() { pintarInicio(); pintarGasolina(); pintarTelefonos(); pintarRepuestos(); pintarPiezas(); pintarSirve(); pintarFallos(); pintarManual(); pintarCoche(); pintarCompra(); pintarHecho(); pintarEtiqueta(); buscar(); }
+// ---------- Ficha del coche para compartir (venta) ----------
+// Solo datos del coche: nada de nombres, teléfonos, seguro ni pagos.
+const PEND_COMPRADOR = {
+  segundaLlave: "Tiene 2 llaves, pero un solo mando a distancia",
+  filtroGasolina: "Filtro de gasolina nuevo ya comprado, falta montarlo",
+  brazosSup: "Brazos superiores delanteros nuevos ya comprados, falta montarlos y alinear (ruido «cloc» en baches)",
+  taponCarter: "Tapón del cárter nuevo pedido",
+  pcv: "Válvula PCV por cambiar (pieza barata)",
+  fuga: "Tuvo un goteo de la transmisión: el mecánico lo apretó y limpió; en vigilancia",
+  niveles4x4: "Revisar el aceite de la caja transfer y de los diferenciales",
+  parado: "Neumáticos Cooper con unos 6 años",
+  airbag: "Airbag original de fábrica",
+  correaRepuesto: "Que el taller mire el tensor de la correa"
+};
+let fichaOp = store.get("fichaOp", { ident: true, pend: true, itv: true, precio: "", nota: "" });
+function datosFicha() {
+  const F = Object.fromEntries(D.ficha.map(([k, v]) => [k, v]));
+  const mant = D.historial.filter(e => e.tipo === "mant" && !noEsTrabajo(e.t)).concat(store.get("hechoMovil", [])).sort((a, b) => b.f.localeCompare(a.f));
+  const itv = D.historial.filter(e => e.tipo === "itv").sort((a, b) => b.f.localeCompare(a.f));
+  const pend = D.pendientes.filter(p => !hechos[p.id] && PEND_COMPRADOR[p.id]).map(p => PEND_COMPRADOR[p.id]);
+  return { F, mant, itv, pend, dueños: D.propietarios.length };
+}
+function htmlFicha() {
+  const { F, mant, itv, pend, dueños } = datosFicha(), o = fichaOp, fav = itv.filter(e => !/DESFAV|CONDIC/.test(e.t)).length;
+  const d = (k, v) => v ? `<div class="fd"><span>${esc(k)}</span><b>${esc(v)}</b></div>` : "";
+  const corto = s => String(s || "").split(" · ")[0];
+  return `<div class="ficha-hoja">
+    <h1>Ford Explorer XLT 4x4 · 4.0 V6</h1>
+    <div class="fsub">Modelo 1996 (fabricado en 1995) · ${esc(F["Color"])} · ${esc(corto(F["Cambio"]))}${o.precio ? ` · <b>Precio: ${esc(o.precio)}</b>` : ""}</div>
+    <div class="fkpi"><div><span>Kilómetros</span><b>${kmHoy().toLocaleString("es-ES")}</b></div><div><span>Modelo</span><b>1996</b></div><div><span>ITV hasta</span><b>${fmtF(D.estado.proximaITV)}</b></div></div>
+    ${o.nota ? `<p>${esc(o.nota)}</p>` : ""}
+    <h3>Datos del coche</h3><div class="fgrid">
+      ${o.ident ? d("Matrícula", "C9389 (Andorra)") + d("Bastidor (VIN)", F["Bastidor (VIN)"]) : ""}
+      ${d("Motor", "4.0 V6 gasolina, 3.958 cc")}${d("Potencia fiscal", F["Potencia fiscal"])}
+      ${d("Cambio", F["Cambio"])}${d("Tracción", F["Tracción"])}
+      ${d("Plazas", F["Plazas"])}${d("Peso con remolque", F["Peso máximo con remolque"])}
+      ${d("Neumáticos", "Cooper 255/70 R16")}${d("Primera matrícula", "13/12/1995 (España)")}
+    </div>
+    <h3>Estado actual</h3>
+    <ul>
+      <li>Última revisión: ${fmtF(D.revision.f)} a ${km(D.revision.km)} — ${esc(D.revision.hecho.filter(h => !/Hecha por/.test(h[0])).map(h => h[0].toLowerCase()).join(", "))}.</li>
+      <li>Próximo cambio de aceite: ${esc(D.revision.proximo)}.</li>
+      <li>Historial de mantenimiento desde 1996, con libro de revisiones sellado del concesionario.</li>
+    </ul>
+    ${o.pend && pend.length ? `<h3>Lo que le falta o hay que vigilar</h3><ul>${pend.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+    <h3>Mantenimiento realizado</h3>
+    ${mant.map(e => `<div class="fev"><span class="ff">${fmtF(e.f)}${e.km ? "<br>" + km(e.km) : ""}</span><span><b>${esc(e.t)}</b>${e.d ? `<br><small>${esc(e.d)}</small>` : ""}</span></div>`).join("")}
+    ${o.itv ? `<h3>ITV (${fav} favorables de ${itv.length})</h3>
+    ${itv.map(e => `<div class="fev"><span class="ff">${fmtF(e.f)}</span><span>${esc(e.t)}${e.km ? " · " + km(e.km) : ""}</span></div>`).join("")}` : ""}
+    <div class="fpie">Ficha hecha el ${HOY.toLocaleDateString("es-ES")} con la app del coche. Los kilómetros y trabajos salen de facturas, sellos e ITV.</div>
+  </div>`;
+}
+function textoFicha() {
+  const { F, mant, itv, pend } = datosFicha(), o = fichaOp;
+  return ["🚙 Ford Explorer XLT 4x4 · 4.0 V6 gasolina · modelo 1996 · " + F["Color"],
+    "Kilómetros: " + kmHoy().toLocaleString("es-ES") + (o.precio ? " · Precio: " + o.precio : ""),
+    "Cambio automático · 4x4 (AUTO/HIGH/LOW) · 5 plazas",
+    o.ident ? "Matrícula C9389 (Andorra) · Bastidor " + F["Bastidor (VIN)"] : "",
+    "ITV válida hasta " + fmtF(D.estado.proximaITV),
+    o.nota || "", "",
+    "✅ Mantenimiento reciente:",
+    ...mant.filter(e => e.f >= "2026-10-01").map(e => "• " + fmtF(e.f) + ": " + e.t),
+    "Historial completo desde 1996 (" + mant.length + " trabajos apuntados, " + itv.length + " ITV).",
+    ...(o.pend && pend.length ? ["", "⚠️ Pendiente / a vigilar:", ...pend.map(t => "• " + t)] : [])
+  ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+}
+function pintarVender() {
+  const o = fichaOp, ch = (k, t) => `<label class="dato" style="cursor:pointer"><span>${t}</span><input type="checkbox" data-op="${k}" ${o[k] ? "checked" : ""}></label>`;
+  $("#vender").innerHTML = `${volver("vender")}
+    <p class="intro">Para mandar a quien te pregunte por el coche (un comprador, un taller…). No lleva tu nombre, teléfono, seguro ni lo que pagaste.</p>
+    <div class="fila2"><button class="btn prim" id="fPdf">📄 Guardar en PDF / imprimir</button><button class="btn" id="fTxt">💬 Mandar por WhatsApp</button></div>
+    <p class="muted" style="margin:-2px 0 10px">PDF: en el móvil, pulsa el botón y en la ventana de imprimir elige «Guardar como PDF» (Android) o el botón de compartir (iPhone).</p>
+    <details class="grupo"><summary>Opciones</summary><div class="card">
+      ${ch("ident", "Poner matrícula y bastidor")}${ch("pend", "Poner lo que le falta (más honesto)")}${ch("itv", "Poner todas las ITV")}
+      <label class="campo">Precio (opcional)<input id="fPre" value="${esc(o.precio)}" placeholder="Ej.: 4.500 € negociables" maxlength="40" autocomplete="off"></label>
+      <label class="campo">Nota (opcional)<input id="fNota" value="${esc(o.nota)}" placeholder="Ej.: Siempre en garaje. Lo vendo por cambio de coche." maxlength="160" autocomplete="off"></label>
+    </div></details>
+    <div id="fPrev">${htmlFicha()}</div>`;
+  const guardar = () => { store.set("fichaOp", fichaOp); $("#fPrev").innerHTML = htmlFicha(); };
+  $("#vender").querySelectorAll("[data-op]").forEach(c => c.onchange = () => { fichaOp[c.dataset.op] = c.checked; guardar(); });
+  $("#fPre").oninput = e => { fichaOp.precio = e.target.value; guardar(); };
+  $("#fNota").oninput = e => { fichaOp.nota = e.target.value; guardar(); };
+  $("#fPdf").onclick = () => { const h = $("#hoja"); h.className = "ficha"; h.innerHTML = htmlFicha(); const t = document.title; document.title = "Ford Explorer 4x4 - ficha del coche"; setTimeout(() => { window.print(); document.title = t; }, 50); };
+  $("#fTxt").onclick = async () => {
+    const t = textoFicha();
+    if (navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+  };
+}
+
+// ---------- Herramientas ----------
+let hrNivel = 0;
+function pintarHerramientas() {
+  const H = window.HERRAMIENTAS || [], tengo = store.get("tengoHr", {});
+  const NV = { 1: ["nv1", "Imprescindible"], 2: ["nv2", "Muy útil"], 3: ["nv3", "Trabajos grandes"] };
+  const total = H.flatMap(g => g.items).filter(i => hrNivel ? i[3] === hrNivel : true);
+  $("#herramientas").innerHTML = `${volver("herramientas")}
+    <p class="intro">Lo que hace falta para hacerle tú el mantenimiento, según el libro Haynes y las medidas de tu coche. Marca ✓ las que ya tienes.</p>
+    <div class="chips">${[[0, "Todas"], [1, "Imprescindibles"], [2, "Muy útiles"], [3, "Trabajos grandes"]].map(([n, t]) => `<button class="chip ${hrNivel === n ? "on" : ""}" data-nv="${n}">${t}</button>`).join("")}</div>
+    <p class="muted">Tienes ${total.filter(i => tengo[i[0]]).length} de ${total.length}.</p>
+    ${H.map(g => { const its = g.items.filter(i => hrNivel ? i[3] === hrNivel : true); return its.length ? `<h2>${esc(g.g)}</h2><div class="card">${its.map(([n, u, p, v]) => `
+      <label class="hrr" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-hr="${esc(n)}" ${tengo[n] ? "checked" : ""} style="width:22px;height:22px;margin-top:2px;flex:none">
+      <div style="flex:1"><span class="pr">${esc(p)}</span><b>${esc(n)}</b><small>${esc(u)}</small><span class="nv ${NV[v][0]}">${NV[v][1]}</span></div></label>`).join("")}</div>` : ""; }).join("")}
+    <div class="alert warn"><b>Consejo</b><small>Empieza por las imprescindibles (unos 350-500 €) y compra las demás cuando vayas a hacer ese trabajo. Las de trabajos grandes, mejor alquilarlas o dejar ese trabajo al taller.</small></div>`;
+  $("#herramientas").querySelectorAll("[data-nv]").forEach(b => b.onclick = () => { hrNivel = +b.dataset.nv; pintarHerramientas(); });
+  $("#herramientas").querySelectorAll("[data-hr]").forEach(c => c.onchange = () => { const t = store.get("tengoHr", {}); if (c.checked) t[c.dataset.hr] = 1; else delete t[c.dataset.hr]; store.set("tengoHr", t); pintarHerramientas(); });
+}
+
+function pintarTodo() { pintarInicio(); pintarGasolina(); pintarTelefonos(); pintarRepuestos(); pintarPiezas(); pintarSirve(); pintarFallos(); pintarManual(); pintarCoche(); pintarCompra(); pintarHecho(); pintarEtiqueta(); pintarVender(); pintarHerramientas(); buscar(); }
 pintarTodo();
 let t0 = "inicio"; try { t0 = localStorage.getItem("fe_tab") || "inicio"; } catch {}
 abrir(TABS.some(t => t[0] === t0) ? t0 : "inicio", true);

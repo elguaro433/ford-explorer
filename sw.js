@@ -1,7 +1,7 @@
 // Ford Explorer: funciona sin cobertura.
 // Primero intenta la red (para tener siempre lo último); si no hay o tarda más de 4 s, usa lo guardado.
 // Al publicar una versión nueva, sube VERSION (y el ?v= de los guiones en index.html).
-const VERSION = "fe-81";
+const VERSION = "fe-82";
 const PRECACHE = [
 "./",
 "index.html",
@@ -17,6 +17,7 @@ const PRECACHE = [
 "fusibles.js",
 "repuestos.js",
 "piezas.js",
+"herramientas.js",
 "archivos.js",
 "img/aceite_reloj.jpg",
 "img/antiniebla.jpg",
