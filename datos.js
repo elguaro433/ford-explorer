@@ -196,7 +196,7 @@ window.DATOS = {
 
   // Valores que usan las alertas
   estado: {
-    kmActual: 117661, kmFecha: "2026-11-07",
+    kmActual: 117975, kmFecha: "2026-12-18",
     proximaITV: "2027-01-31",
     ultimoAceite: { fecha: "2026-11-07", km: 117661, proximoKm: 127661 },
     seguroHasta: "2027-09-30",
@@ -320,6 +320,7 @@ window.DATOS = {
     { f: "2026-11-11", km: null, tipo: "mant", t: "Aire acondicionado revisado y cargado de gas", d: "Se revisó el aire acondicionado y se le cargó el gas. Funciona bien." },
     { f: "2026-11-25", km: null, tipo: "seguro", t: "Seguro: 2.ª cuota cobrada (113,42 €)", d: "Multisegur, póliza 10043515, cargo por el banco del periodo 23/11 al 23/12/2026. Queda la 3.ª cuota (113,42 €) a finales de diciembre." },
     { f: "2026-12-12", km: null, tipo: "mant", t: "Bujías nuevas puestas: las 6 Motorcraft SP-486 (originales)", d: "Cambiadas las 6 bujías por las originales Motorcraft SP-486 / AGSF42FM, de platino, a 1,4 mm. Quitadas las NGK Iridium TR55IX viejas. Sobran 2 nuevas de repuesto. Lo demás sigue pendiente: filtro de gasolina, brazos superiores (y alinear), tapón del cárter y válvula PCV." },
+    { f: "2026-12-18", km: 117975, tipo: "doc", t: "Cuentakilómetros: 117.975 km", d: "Parcial 209,5 km desde el depósito lleno (según Emmanuel) y la aguja a un octavo, más o menos. Son 314 km desde el cambio de aceite del 07/11/2026. Consumo por medir: se sabrá con los litros del próximo lleno." },
     { f: "2026-12-18", km: null, tipo: "mant", t: "Comprado en Distriauto: brazo superior derecho y 2 amortiguadores delanteros", d: "Brazo NTY ZWG-CH-034 (34,01 €), pareja del izquierdo ZWG-CH-033 que ya está en casa, y 2 KYB Excel-G 341302 (128,24 €). Total 162,25 € con envío gratis. Llegan del 23 al 31 de diciembre a La Seu d'Urgell. Para montar el 04/01/2027." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Fuga de la transmisión: apretada y limpiada", d: "El mecánico (Hotman Mts) apretó la transmisión y la limpió. Vigilar que no vuelva a gotear antes de la ITV (enero de 2027)." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Revisado por el mecánico (Hotman Mts): todo bien", d: "Líquido de frenos en buen estado (no hace falta cambiarlo). Tapón del radiador bueno. Aceite del cambio automático revisado: bien. Líquido de la dirección hidráulica cambiado (viejo fuera, nuevo dentro). Batería nueva. Ya tengo la pila de repuesto del mando. Neumáticos: tienen 6 años." },
@@ -345,6 +346,7 @@ window.DATOS = {
     ["07/11/2026 — Calcomanía de la revisión", "04 Mantenimiento/2026-11-07 Calcomania revision.png"],
     ["07/11/2026 — Calcomanía: hoja A4 con 12 copias para imprimir", "04 Mantenimiento/2026-11-07 Calcomania revision - hoja A4 x12.pdf"],
     ["07/11/2026 — Cuentakilómetros 117.661 km", "04 Mantenimiento/2026-11-07 Cuentakilometros 117661 km.jpg"],
+    ["18/12/2026 — Cuentakilómetros 117.975 km", "04 Mantenimiento/2026-12-18 Cuentakilometros 117975 km.jpg"],
     ["07/11/2026 — Filtro de aire viejo (Motorcraft FA-1616)", "04 Mantenimiento/2026-11-07 Filtro aire viejo Motorcraft FA-1616.jpg"],
     ["07/11/2026 — Filtro de aire viejo, sucio", "04 Mantenimiento/2026-11-07 Filtro aire viejo sucio.jpg"],
     ["07/11/2026 — Filtro de gasolina original (Motorcraft FG-872)", "04 Mantenimiento/2026-11-07 Filtro gasolina original Motorcraft FG-872.jpg"],
@@ -379,6 +381,7 @@ window.DATOS = {
 
   pendientes: [
     { id: "segundaLlave", t: "2.º mando: buscar un Bosch RK112 de Ford de segunda mano y programarlo (Manual › Llave, mando y alarma). Si no, interruptor oculto. La 2.ª llave ya está hecha (08/11/2026)" },
+    { id: "medirConsumo", t: "Medir el consumo: llenar hasta que salte la pistola y dividir los litros entre 2,1 si el parcial sigue en unos 210 km. Hasta 18-20 L/100 km es normal en ciudad; más de 25, al mecánico. Apuntarlo en Gasolina y poner el parcial a cero" },
     { id: "filtroGasolina", t: "Poner el filtro de gasolina Mecafilter ELE6014, respetando la flecha" },
     { id: "citaTren", t: "Lunes 04/01/2027: mecánico, tren delantero. Llevar los 2 brazos superiores y los 2 amortiguadores. Pedirle que mire bieletas, gomas de la barra estabilizadora, rótulas inferiores, terminales de dirección y rodamientos" },
     { id: "amortAire", t: "Antes del 04/01/2027: mirar detrás de una rueda delantera si los amortiguadores llevan goma o tubo de aire (si lo llevan, los KYB comprados no valen)" },
