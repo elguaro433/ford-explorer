@@ -224,12 +224,25 @@ window.DATOS = {
 
   // Lista de compra de lo que falta (precios vistos el 08/11/2026, con envío a España)
   listaCompra: {
-    nota: "Lo demás que se pidió el 07/11/2026 ya llegó (bujías, filtro de aire y filtro de gasolina). Solo falta el tapón del cárter.",
+    nota: "Cita con el mecánico el lunes 04/01/2027 para el tren delantero. Faltan por llegar el tapón del cárter y el pedido de Distriauto del 18/12/2026. Las piezas de abajo se compran solo si el mecánico dice que hacen falta.",
     pedidos: [
-      ["Tapón del cárter F6TZ6730BA con su goma", "eBay · abaqjj1 (China)", "10,53 GBP (≈ 12,40 €)", "del 23 nov al 7 dic (aún no)"]
+      ["Tapón del cárter F6TZ6730BA con su goma", "eBay · abaqjj1 (China)", "10,53 GBP (≈ 12,40 €)", "del 23 nov al 7 dic (aún no)"],
+      ["1 brazo superior derecho NTY ZWG-CH-034 (2 piezas, con rótula)", "Distriauto", "34,01 €", "del 29 al 31 dic"],
+      ["2 amortiguadores delanteros KYB Excel-G 341302", "Distriauto", "128,24 €", "del 23 al 28 dic"]
     ],
-    opciones: [],
+    opciones: [
+      { t: "Esperando al mecánico", d: "Que mire si las suyas tienen holgura antes de comprarlas. Precios de Distriauto (Depósito central) del 18/12/2026. Tardan de 5 a 10 días.",
+        items: [
+          ["2 bieletas de la barra estabilizadora", "Moog AMGK700542", "Distriauto", "48,48 € las dos", "https://www.distri-auto.es/moog/amgk700542-587577"],
+          ["2 rótulas inferiores delanteras", "SKF VKDS 314040", "Distriauto", "52,42 € las dos", "https://www.distri-auto.es/skf/vkds-314040-3238226"],
+          ["Filtro del cambio automático con junta", "NTY FSF-FR-007", "Distriauto", "24,74 €", "https://www.distri-auto.es/nty/fsf-fr-007-2080940"]
+        ] }
+    ],
     ojo: [
+      "Amortiguadores: antes de montarlos, mirar detrás de la rueda delantera. Si los que lleva tienen goma o tubo de aire, los KYB 341302 no valen: no montarlos.",
+      "Rótulas inferiores: entran a presión. Preguntar al mecánico si tiene prensa, y comparar la vieja con la nueva.",
+      "Gomas de la barra estabilizadora Moog AMGK80082: son para coches desde 1998, no comprarlas.",
+      "Al recibir el paquete: foto de la etiqueta de envío, de las cajas y de las piezas antes de montar nada. Hay 14 días para devolver.",
       "Bujías: ya puestas las 6 (12/12/2026). Sobran 2: guárdalas de repuesto.",
       "Filtro de gasolina: mira la flecha del sentido de la gasolina y compara las tomas con el FG-872 viejo antes de montarlo."
     ]
@@ -307,6 +320,7 @@ window.DATOS = {
     { f: "2026-11-11", km: null, tipo: "mant", t: "Aire acondicionado revisado y cargado de gas", d: "Se revisó el aire acondicionado y se le cargó el gas. Funciona bien." },
     { f: "2026-11-25", km: null, tipo: "seguro", t: "Seguro: 2.ª cuota cobrada (113,42 €)", d: "Multisegur, póliza 10043515, cargo por el banco del periodo 23/11 al 23/12/2026. Queda la 3.ª cuota (113,42 €) a finales de diciembre." },
     { f: "2026-12-12", km: null, tipo: "mant", t: "Bujías nuevas puestas: las 6 Motorcraft SP-486 (originales)", d: "Cambiadas las 6 bujías por las originales Motorcraft SP-486 / AGSF42FM, de platino, a 1,4 mm. Quitadas las NGK Iridium TR55IX viejas. Sobran 2 nuevas de repuesto. Lo demás sigue pendiente: filtro de gasolina, brazos superiores (y alinear), tapón del cárter y válvula PCV." },
+    { f: "2026-12-18", km: null, tipo: "mant", t: "Comprado en Distriauto: brazo superior derecho y 2 amortiguadores delanteros", d: "Brazo NTY ZWG-CH-034 (34,01 €), pareja del izquierdo ZWG-CH-033 que ya está en casa, y 2 KYB Excel-G 341302 (128,24 €). Total 162,25 € con envío gratis. Llegan del 23 al 31 de diciembre a La Seu d'Urgell. Para montar el 04/01/2027." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Fuga de la transmisión: apretada y limpiada", d: "El mecánico (Hotman Mts) apretó la transmisión y la limpió. Vigilar que no vuelva a gotear antes de la ITV (enero de 2027)." },
     { f: "2026-11-26", km: null, tipo: "mant", t: "Revisado por el mecánico (Hotman Mts): todo bien", d: "Líquido de frenos en buen estado (no hace falta cambiarlo). Tapón del radiador bueno. Aceite del cambio automático revisado: bien. Líquido de la dirección hidráulica cambiado (viejo fuera, nuevo dentro). Batería nueva. Ya tengo la pila de repuesto del mando. Neumáticos: tienen 6 años." },
     { f: "2026-11-26", km: null, tipo: "doc", t: "Libro Haynes 36024 recogido", d: "Ya está en casa el manual de taller (Ford Explorer 1991-2001)." },
@@ -366,7 +380,9 @@ window.DATOS = {
   pendientes: [
     { id: "segundaLlave", t: "2.º mando: buscar un Bosch RK112 de Ford de segunda mano y programarlo (Manual › Llave, mando y alarma). Si no, interruptor oculto. La 2.ª llave ya está hecha (08/11/2026)" },
     { id: "filtroGasolina", t: "Poner el filtro de gasolina Mecafilter ELE6014, respetando la flecha" },
-    { id: "brazosSup", t: "Montar los brazos superiores delanteros nuevos (el cloc-cloc) y después alinear la dirección" },
+    { id: "citaTren", t: "Lunes 04/01/2027: mecánico, tren delantero. Llevar los 2 brazos superiores y los 2 amortiguadores. Pedirle que mire bieletas, gomas de la barra estabilizadora, rótulas inferiores, terminales de dirección y rodamientos" },
+    { id: "amortAire", t: "Antes del 04/01/2027: mirar detrás de una rueda delantera si los amortiguadores llevan goma o tubo de aire (si lo llevan, los KYB comprados no valen)" },
+    { id: "brazosSup", t: "Montar los brazos superiores delanteros nuevos (el cloc-cloc): izquierdo ZWG-CH-033, en casa; derecho ZWG-CH-034, de camino. Después alinear la dirección" },
     { id: "taponCarter", t: "Poner el tapón del cárter nuevo F6TZ-6730-BA (comprado, aún no ha llegado: debía llegar del 23 nov al 7 dic)" },
     { id: "pcv", t: "Comprar y cambiar la válvula PCV (aún no la tengo; sin registro desde 1995)" },
     { id: "fuga", t: "Vigilar que la transmisión no vuelva a gotear (el mecánico la apretó y limpió): que esté seca para la ITV" },
@@ -468,6 +484,6 @@ window.DATOS = {
       ["Cada 12 meses", "Examinar los bajos y los paneles inferiores con PVC (protección anticorrosión)"]
     ],
     // Lo que te tocaría a ti ahora
-    tuEstado: "Revisión hecha el 07/11/2026 a 117.661 km: aceite, filtro de aceite, refrigerante y líquido de dirección. Filtro de aire puesto el 26/11/2026. Bujías nuevas puestas el 12/12/2026. Pendientes: filtro de gasolina y brazos superiores (luego alinear). Faltan además el tapón del cárter (no ha llegado) y la válvula PCV (sin comprar). Líquido de frenos, tapón del radiador, aceite del cambio y batería: bien según el mecánico. Sin revisar: transfer y diferenciales."
+    tuEstado: "Revisión hecha el 07/11/2026 a 117.661 km: aceite, filtro de aceite, refrigerante y líquido de dirección. Filtro de aire puesto el 26/11/2026. Bujías nuevas puestas el 12/12/2026. Pendientes: filtro de gasolina, y el 04/01/2027 el tren delantero: brazos superiores y amortiguadores (luego alinear). Faltan además el tapón del cárter (no ha llegado) y la válvula PCV (sin comprar). Líquido de frenos, tapón del radiador, aceite del cambio y batería: bien según el mecánico. Sin revisar: transfer y diferenciales."
   }
 };
