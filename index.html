@@ -296,14 +296,14 @@
 <div id="hoja" aria-hidden="true"></div>
 
 <!-- Cambiar el número de v= en cada publicación para que el móvil no use la versión guardada -->
-<script src="datos.js?v=85"></script>
-<script src="manual.js?v=85"></script>
-<script src="imagenes.js?v=85"></script>
-<script src="botones.js?v=85"></script>
-<script src="fusibles.js?v=85"></script>
-<script src="repuestos.js?v=85"></script>
-<script src="piezas.js?v=85"></script>
-<script src="herramientas.js?v=85"></script>
+<script src="datos.js?v=86"></script>
+<script src="manual.js?v=86"></script>
+<script src="imagenes.js?v=86"></script>
+<script src="botones.js?v=86"></script>
+<script src="fusibles.js?v=86"></script>
+<script src="repuestos.js?v=86"></script>
+<script src="piezas.js?v=86"></script>
+<script src="herramientas.js?v=86"></script>
 <script>
 const D = window.DATOS, R = window.REPUESTOS || { consejos: [], piezas: [] }, PZ = window.PIEZAS || [], M = window.MANUAL || [], IMG = window.IMAGENES || {}, B = window.BOTONES || [];
 const HOY = new Date();
@@ -409,6 +409,19 @@ async function mandarMecanico() {
 // Cada repostaje: { id, f: "AAAA-MM-DD", km, l, eur, lleno }. Se guarda en el móvil.
 let llenos = store.get("gasolina", []);
 const guardarLlenos = () => store.set("gasolina", llenos);
+// Los apuntados desde el PC (D.repostajes) entran una vez. Si ya está apuntado a mano, no se repite; si se borra, no vuelve.
+(() => {
+  const vistos = store.get("gasolinaPC", []);
+  let cambio = false;
+  for (const r of D.repostajes || []) {
+    const mio = llenos.find(x => x.id === r.id);
+    if (mio) { if (mio.kmAprox && !r.kmAprox) { mio.km = r.km; delete mio.kmAprox; cambio = true; } continue; }
+    if (vistos.includes(r.id)) continue;
+    if (!llenos.some(x => x.f === r.f && Math.abs(x.l - r.l) < 0.1)) llenos.push({ ...r });
+    vistos.push(r.id); cambio = true;
+  }
+  if (cambio) { guardarLlenos(); store.set("gasolinaPC", vistos); }
+})();
 const num = v => { const n = parseFloat(String(v).replace(/\s/g, "").replace(",", ".")); return isFinite(n) ? n : null; };
 const n1 = (n, d = 1) => n.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
 const eur = n => n1(n, 2) + " €";
@@ -472,9 +485,10 @@ function pintarGasolina() {
     <h2>Repostajes</h2>
     <div class="card">${L.length ? L.slice().reverse().map(r => `
       <div class="lleno">
-        <div><div class="f">${fmtF(r.f)} · ${r.km.toLocaleString("es-ES")} km</div><b>${r.dist != null ? "+" + r.dist.toLocaleString("es-ES") + " km desde el anterior" : "Primer repostaje"}</b></div>
+        <div><div class="f">${fmtF(r.f)} · ${r.km.toLocaleString("es-ES")} km${r.kmAprox ? " (aprox.)" : ""}</div><b>${r.dist != null ? "+" + r.dist.toLocaleString("es-ES") + " km desde el anterior" : "Primer repostaje"}</b></div>
         <div class="r"><b>${eur(r.eur)}</b><div class="f">${n1(r.l, 2)} L · ${n1(r.eur / r.l, 3)} €/L</div></div>
         <div class="x">${r.lleno ? "Lleno" : "No lleno"}${r.cons != null ? ` · <b>${n1(r.cons)} L/100 km</b> en ${r.tramo.toLocaleString("es-ES")} km` : ""}</div>
+        ${r.kmAprox ? `<button data-km="${r.id}">Poner km exactos</button>` : ""}
         <button data-borrar="${r.id}">Borrar</button>
       </div>`).join("") : `<p class="muted" style="margin:0">Aún no hay ninguno. Apunta el próximo cuando eches gasolina.</p>`}</div>
     ${L.length ? `<button class="btn" id="gCopia">📋 Copiar copia de seguridad</button>` : ""}`;
@@ -504,6 +518,12 @@ function pintarGasolina() {
     llenos.push({ id: Date.now().toString(36), f, km: Math.round(kmV), l, eur: e, p: Math.round(e / l * 1000) / 1000, lleno: $("#gLleno").checked });
     guardarLlenos(); pintarGasolina(); pintarInicio();
   };
+  $("#gasolina").querySelectorAll("[data-km]").forEach(b => b.onclick = () => {
+    const r = llenos.find(x => x.id === b.dataset.km);
+    const v = num(String(prompt("Kilómetros totales al echar gasolina", r.km) ?? "").replace(/\./g, ""));
+    if (!v) return;
+    r.km = Math.round(v); delete r.kmAprox; guardarLlenos(); pintarGasolina(); pintarInicio();
+  });
   $("#gasolina").querySelectorAll("[data-borrar]").forEach(b => b.onclick = () => {
     if (!confirm("¿Borrar este repostaje?")) return;
     llenos = llenos.filter(r => r.id !== b.dataset.borrar); guardarLlenos(); pintarGasolina(); pintarInicio();

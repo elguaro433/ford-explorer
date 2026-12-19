@@ -379,9 +379,15 @@ window.DATOS = {
     ["26/11/2026 — Brazo superior nuevo, la rótula", "04 Mantenimiento/2026-11-26 Brazo superior nuevo (abajo, rotula).jpg"]
   ],
 
+  // Repostajes apuntados desde el PC. La app los mete una sola vez en la lista del móvil (por id).
+  // kmAprox: los km no son exactos; si aquí se corrigen y se quita kmAprox, el móvil se actualiza.
+  repostajes: [
+    { id: "pc-20261219", f: "2026-12-19", km: 117975, kmAprox: true, l: 61.49, eur: 80.80, p: 1.314, lleno: true }
+  ],
+
   pendientes: [
     { id: "segundaLlave", t: "2.º mando: buscar un Bosch RK112 de Ford de segunda mano y programarlo (Manual › Llave, mando y alarma). Si no, interruptor oculto. La 2.ª llave ya está hecha (08/11/2026)" },
-    { id: "medirConsumo", t: "Medir el consumo: llenar hasta que salte la pistola y dividir los litros entre 2,1 si el parcial sigue en unos 210 km. Hasta 18-20 L/100 km es normal en ciudad; más de 25, al mecánico. Apuntarlo en Gasolina y poner el parcial a cero" },
+    { id: "medirConsumo", t: "Medir el consumo: lleno el 19/12/2026 (61,49 L) y parcial a cero. En el próximo repostaje, llenar hasta que salte la pistola y apuntarlo en Gasolina: la app dice lo que gasta. Hasta 18-20 L/100 km es normal en ciudad; más de 25, al mecánico" },
     { id: "filtroGasolina", t: "Poner el filtro de gasolina Mecafilter ELE6014, respetando la flecha" },
     { id: "citaTren", t: "Lunes 04/01/2027: mecánico, tren delantero. Llevar los 2 brazos superiores y los 2 amortiguadores. Pedirle que mire bieletas, gomas de la barra estabilizadora, rótulas inferiores, terminales de dirección y rodamientos" },
     { id: "amortAire", t: "Antes del 04/01/2027: mirar detrás de una rueda delantera si los amortiguadores llevan goma o tubo de aire (si lo llevan, los KYB comprados no valen)" },
